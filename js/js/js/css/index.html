@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Top 10 fastest fighter jets in real-time 3D, revealed one by one from Mach 2.05 to Mach 3.3.">
+<title>Top 10 Fastest Fighter Jets — 3D Aviation Comparison</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="3D model of a supersonic fighter jet in flight" role="img"></canvas>
+    <div class="top glass" id="top">
+      <div class="row">
+        <span class="pill" id="rank">#10</span>
+        <img class="flag" id="flag" alt="">
+        <span class="country" id="country"></span>
+      </div>
+      <div class="name" id="name"></div>
+      <div class="speed" id="speed"></div>
+      <div class="gauge" aria-hidden="true"><i id="gfill"></i></div>
+      <div class="timer" aria-hidden="true"><i id="tfill"></i></div>
+    </div>
+    <div class="board glass"><h2 id="bt"></h2><div id="rows"></div></div>
+    <div class="msg" id="msg">The 3D engine could not load.<br>Please connect to the internet and refresh.</div>
+  </div>
+  <div class="controls">
+    <button id="autoBtn" type="button">▶ Play</button>
+    <button id="stepBtn" class="sec" type="button">⚡ Next jet</button>
+    <button id="resetBtn" class="sec" type="button">↻ Restart</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/jets-data.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/model-builder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
