@@ -1,0 +1,73 @@
+:root { --c: #38bdf8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  background: #03060d; color: #fff; overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+.stage {
+  position: relative; width: min(96vw, 430px); aspect-ratio: 430/760;
+  max-height: calc(100dvh - 80px); border-radius: 20px; overflow: hidden;
+  border: 1.5px solid rgba(56,189,248,.4);
+  box-shadow: 0 18px 45px rgba(0,0,0,.8);
+  background: linear-gradient(180deg, #06225a 0%, #1d5fb0 38%, #5aa9ea 70%, #bfe3ff 100%);
+}
+canvas#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.glass {
+  background: rgba(6,13,28,.72);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 16px;
+}
+.top { position: absolute; left: 12px; right: 12px; top: 12px; padding: 12px 14px 10px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.pill {
+  background: var(--c); color: #04101e; font-weight: 900; font-size: 13px;
+  padding: 3px 10px; border-radius: 8px; transition: background .3s;
+}
+.flag { width: 28px; height: 19px; border-radius: 3px; display: block; object-fit: cover; }
+.country { font-weight: 800; font-size: 13px; color: #dbe7f5; letter-spacing: .04em; }
+.name { font-size: clamp(17px,5.4vw,22px); font-weight: 900; margin: 8px 0 2px; line-height: 1.15; }
+.speed { font-weight: 800; font-size: 16px; color: var(--c); transition: color .3s; }
+.speed span { color: #cbd5e1; font-weight: 600; font-size: 14px; margin-left: 6px; }
+.gauge, .timer { height: 5px; border-radius: 3px; background: rgba(255,255,255,.14); margin-top: 8px; overflow: hidden; }
+.timer { height: 3px; margin-top: 6px; }
+.gauge i, .timer i { display: block; height: 100%; width: 0; background: var(--c); border-radius: 3px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.timer i { transition: none; }
+.swap { animation: swap .45s ease-out; }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.board { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; }
+.board h2 { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #9fb2c8; text-align: center; margin-bottom: 6px; }
+.line {
+  display: grid; grid-template-columns: 20px 1fr 64px 84px;
+  align-items: center; gap: 8px; font-size: 11px; height: 18px;
+  color: #dbe7f5; font-weight: 700;
+}
+.line:first-of-type { font-weight: 900; }
+.line img { width: 20px; height: 13px; border-radius: 2px; object-fit: cover; }
+.line em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line .bar { height: 5px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
+.line .bar i { display: block; height: 100%; background: var(--r); transition: width .5s ease; }
+.line b { text-align: right; font-weight: 800; }
+.msg {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  text-align: center; padding: 30px; font-weight: 700; line-height: 1.5; background: #06122a;
+}
+.controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+button {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff;
+  padding: 10px 18px; border-radius: 999px;
+  font: 800 13px/1 inherit; font-family: inherit; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(2,132,199,.4);
+  transition: transform .1s, filter .1s;
+}
+button:hover { filter: brightness(1.1); }
+button:active { transform: scale(.96); }
+button.sec { background: #111c30; color: #cbd5e1; border-color: #283a59; box-shadow: none; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-height: 640px) { .stage { max-height: calc(100dvh - 64px); } }
+@media (prefers-reduced-motion: reduce) { .swap { animation: none; } }
